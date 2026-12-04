@@ -6,6 +6,7 @@ This is a small e-commerce website that sells tires, this was built for our web 
 
 Team: Mayez Babar, Max Gignac, Frank Rendon Abreu, and Youssef Kassab
 Course: Web Programming - 45856
+
 TA: Cris 
 
 
