@@ -86,5 +86,23 @@ INSERT INTO products (name, description, price, image) VALUES
 ('Winter Tire', '225/45R17 winter', 119.99, 'https://picsum.photos/400/500?2');
 ```
 
+4. Open the site
 
+Open the website through `http://localhost/...`. Opening the file directly (`file://`) or using VS Code Live Server will not work because those do not run PHP.
+
+### Test Accounts
+
+| Username | Password   | Role     |
+|----------|------------|----------|
+| `admin`  | `admin123` | admin    |
+| `user`   | `user123`  | customer |
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Nav shows but no products | Check `http://localhost/ecommercestore/backend.php?action=init`. It should return JSON. If it shows an error, check the database or MySQL. |
+| `Unknown database` error | Run the SQL script in Step 3. |
+| Page loads but JSON looks broken | Make sure `backend.php` has no text after the last PHP line (no closing `?>` followed by anything). |
+| CSS changes don't show | Hard refresh with `Ctrl + F5` and check that you edited the file inside `htdocs`. |
 
