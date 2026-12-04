@@ -106,3 +106,38 @@ Open the website through `http://localhost/...`. Opening the file directly (`fil
 | Page loads but JSON looks broken | Make sure `backend.php` has no text after the last PHP line (no closing `?>` followed by anything). |
 | CSS changes don't show | Hard refresh with `Ctrl + F5` and check that you edited the file inside `htdocs`. |
 
+## How It Works
+
+The site is a **single page**. `frontend.html` loads once, and `script.js` shows and hides sections (shop, cart, login, admin) and redraws them with JavaScript. All data goes through `backend.php` using `fetch`, and the server answers with JSON.
+
+```text
+Browser (script.js)  ──fetch──▶  backend.php  ──PDO──▶  MySQL
+        ▲                             │
+        └────────── JSON ◀────────────┘
+                                      └── PHP session (login + cart)
+```
+
+### Front end (`script.js`)
+
+- Keeps a `state` object (`products`, `user`, `role`, `cart`).
+- `loadData()` asks the server for everything (`action=init`) and then `render()` rebuilds the page from `state`.
+- `showView()` switches between sections by toggling the `hidden` class.
+- One click listener and one submit listener on `<body>` handle every button and form (event delegation), using `data-act` and `data-id` attributes.
+
+### Back end (`backend.php`)
+
+The server reads an `action` value and does one thing per request:
+
+| Action | What it does | Who can use it |
+|---|---|---|
+| `init` | Returns products, current user, role and cart | Everyone |
+| `login` | Checks username and password, stores them in the session | Everyone |
+| `logout` | Destroys the session | Everyone |
+| `add_cart` | Adds 1 of a product to the cart | Everyone |
+| `remove_cart` | Removes a product from the cart | Everyone |
+| `checkout` | Empties the cart | Everyone |
+| `create` | Inserts a new product | Admin only |
+| `update` | Updates a product | Admin only |
+| `delete` | Deletes a product | Admin only |
+
+The login and the cart are stored in the PHP session (on the server), so the user cannot change them from the browser. Admin actions are protected by checking `$_SESSION["role"]` on the server, not just by hiding the Admin link.
