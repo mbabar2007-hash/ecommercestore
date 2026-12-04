@@ -40,5 +40,50 @@ ecommercestore/
 └── backend.php     # API: one endpoint that does different things based on `action`
 ```
 
+## How to Run It (XAMPP)
+1. Start XAMPP
+- Open the XAMPP Control Panel and start MySQL and Apache
+
+2. Copy the project
+- Put the ecommercestore folder inside XAMPP's htdocs folder:
+- For Windows: C:\xampp\htdocs\
+- Mac: /Applications/XAMPP/htdocs/
+- Make sure the path ends up as htdocs/ecommercestore/frontend.html (not a folder inside a folder).
+
+3. Create a database
+1. Go to `http://localhost/phpmyadmin`.
+2. Open the **SQL** tab.
+3. Paste the following SQL code and click **Go**.
+
+```sql
+CREATE DATABASE ecommerce_store;
+USE ecommerce_store;
+
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    description VARCHAR(255),
+    price DECIMAL(10,2),
+    image VARCHAR(500)
+);
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(100),
+    role VARCHAR(20)
+);
+
+INSERT INTO users (username, password, role) VALUES
+('admin', 'admin123', 'admin'),
+('user', 'user123', 'user');
+
+INSERT INTO products (name, description, price, image) VALUES
+('All-Season Tire', '205/55R16 all-season', 99.99, 'https://picsum.photos/400/500?1'),
+('Winter Tire', '225/45R17 winter', 119.99, 'https://picsum.photos/400/500?2');
+```
+4. Open the site
+5. 
+
 
 
