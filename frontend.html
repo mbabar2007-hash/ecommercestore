@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tire Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav><b>Tire Store</b><div id="navLinks"></div></nav>
+
+<div id="view-shop" class="grid"></div>
+
+<div id="view-cart" class="hidden">
+    <h2>Cart</h2>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th><th>Remove?</th></tr></thead><tbody id="cartBody"></tbody></table>
+    <h3 id="cartTotal"></h3>
+    <form id="checkoutForm">
+        <input id="cname" placeholder="Email" required>
+        <input id="caddr" placeholder="Address" required>
+        <input id="ccard" placeholder="Enter Card Details" reqiured>
+        <button type="submit">Pay Now</button>
+    </form>
+</div>
+
+<form id="loginForm" class="hidden">
+    <h2>Login</h2>
+    <input id="luser" placeholder="Username" required>
+    <input id="lpass" type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+<div id="view-admin" class="hidden">
+    <h2>Admin</h2>
+    <form id="addForm">
+        <input id="aname" placeholder="Name">
+        <input id="adesc" placeholder="Description">
+        <input id="aprice" type="number" step="0.01" min="0.01" placeholder="Price" required>
+        <input id="aimg" placeholder="Image URL (open image in new tab link)">
+        <button type="submit">Add</button>
+    </form>
+    <table><thead><tr><th>Name</th><th>Price</th><th>Save or delete items</th><th>Image URL</th></tr></thead><tbody id="adminBody"></tbody></table>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
