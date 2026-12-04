@@ -30,6 +30,15 @@ TA: Cris
 | Database     | MySQL                                                  |
 | Local server | XAMPP (Apache + MySQL)                                 |
 
+## Project Structure
+
+```text
+ecommercestore/
+├── frontend.html   # The single page: nav, shop, cart, login and admin sections
+├── style.css       # All styling
+├── script.js       # Front-end logic: renders the page, handles clicks and forms
+└── backend.php     # API: one endpoint that does different things based on `action`
+```
 
 
 
