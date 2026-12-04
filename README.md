@@ -82,8 +82,6 @@ INSERT INTO products (name, description, price, image) VALUES
 ('All-Season Tire', '205/55R16 all-season', 99.99, 'https://picsum.photos/400/500?1'),
 ('Winter Tire', '225/45R17 winter', 119.99, 'https://picsum.photos/400/500?2');
 ```
-4. Open the site
-5. 
 
 
 
