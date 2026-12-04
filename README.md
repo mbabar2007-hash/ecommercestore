@@ -51,9 +51,9 @@ ecommercestore/
 - Make sure the path ends up as htdocs/ecommercestore/frontend.html (not a folder inside a folder).
 
 3. Create a database
-1. Go to `http://localhost/phpmyadmin`.
-2. Open the **SQL** tab.
-3. Paste the following SQL code and click **Go**.
+Step 1: Go to `http://localhost/phpmyadmin`.
+Step 2: Open the **SQL** tab.
+Step 3: Paste the following SQL code and click **Go**.
 
 ```sql
 CREATE DATABASE ecommerce_store;
