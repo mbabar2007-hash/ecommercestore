@@ -141,3 +141,6 @@ The server reads an `action` value and does one thing per request:
 | `delete` | Deletes a product | Admin only |
 
 The login and the cart are stored in the PHP session (on the server), so the user cannot change them from the browser. Admin actions are protected by checking `$_SESSION["role"]` on the server, not just by hiding the Admin link.
+
+## Conclusion 
+- This project was really beneficial for us since it allowed us to gain hands-on experience building a full-stack web application from scratch. We built the store where customers are able to browse products, manage a cart and log in, and where an admin can manage the catalog. We also learned how JavaScript front end communicates with the PHP back end with fetch and JSON. PHP sessions help with keeping track of carts and login, and how to write and read the data in MySQL.  
